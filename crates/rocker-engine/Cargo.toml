@@ -8,7 +8,7 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-bollard = { version = "0.21.1", features = ["ssl"] }
+bollard = { version = "0.22.0", features = ["ssl"] }
 rocker-core = { workspace = true }
 rocker-store = { workspace = true }
 futures-util = { version = "0.3", default-features = false, features = ["std"] }
