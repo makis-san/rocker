@@ -8,6 +8,27 @@ and this project adheres to
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-14
+
+### Security
+
+- Update Wasmtime to the patched 36.0.24 LTS release, fixing 13 advisories in
+  the WASM extension sandbox, including memory corruption, guest stack
+  overflow, and fuel and memory limit bypasses. Rust 1.90 remains the minimum.
+- Update serde_json (stack overflow and validation bypass on untrusted input),
+  url (stack overflow on nested `blob:` URLs), curve25519-dalek, and rustix.
+- Refresh the lockfile to the newest Rust 1.90-compatible versions, replacing
+  several yanked releases.
+
+### Changed
+
+- Update minisign-verify to 0.3 for release signature checks in
+  `rocker self-update`, and winreg to 0.56.
+- Update CI to actions/checkout v7 and actions/cache v6 (Node 24 runtime).
+- Dependabot now stays on the Wasmtime LTS line, leaves egui upgrades for
+  deliberate migrations, and no longer edits the dist-generated release
+  workflow.
+
 ## [0.3.5] - 2026-10-27
 
 ### Security
