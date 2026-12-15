@@ -1,3 +1,36 @@
+# Dependency security review — 2026-12-14
+
+The scheduled audit had failed daily since 2026-10-30 as new advisories landed
+against the 0.3.5 lockfile: 18 vulnerability findings, 13 of them in Wasmtime
+36.0.19, plus serde_json, url, and curve25519-dalek.
+
+A full `cargo update` resolved with
+`CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback`, so every version still
+supports Rust 1.90, clears all of them:
+
+| Dependency | Before | After |
+| --- | --- | --- |
+| Wasmtime and Cranelift | 36.0.19 / 0.123.19 | 36.0.24 / 0.123.24 |
+| serde_json | 1.0.151 | 1.0.157 |
+| url | 2.5.8 | 2.5.9 |
+| curve25519-dalek | 5.0.0 | 5.1.0 |
+| rustix | 1.1.4 | 1.1.6 |
+| minisign-verify | 0.2.5 | 0.3.2 |
+
+Wasmtime stays on the 36.x LTS line; current majors (48+) need Rust 1.95 or
+newer. Dependabot now ignores Wasmtime and Cranelift major updates so it stops
+proposing them, while 36.x patches still arrive in the grouped weekly update.
+
+The yanked-crate warnings (serde 1.0.229, pin-project-lite 0.2.17,
+async-executor 1.14.0, owned_ttf_parser 0.25.1) are gone. The GLib unsoundness
+and unmaintained-crate warnings described below remain, for the same upstream
+reasons.
+
+Validation: `cargo audit` reports zero vulnerabilities and 7 allowed warnings;
+`cargo test --workspace --locked` passes 135 tests; `cargo clippy --workspace
+--all-targets --all-features --locked -- -D warnings` and `cargo fmt --all
+--check` pass; `cargo +1.90 check --workspace --all-targets --locked` passes.
+
 # Dependency security review — 2026-10-27
 
 Audited the full Cargo.lock against the RustSec advisory database, including

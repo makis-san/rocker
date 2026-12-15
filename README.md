@@ -31,9 +31,9 @@ while it streams logs and stats from dozens of containers at once.
 
 ## Status
 
-**Alpha.** Container management works end to end. Image, volume, and network
-views, the extension platform, and OS-keychain credential storage are still in
-progress. The config format may change before `1.0`.
+**Alpha.** Container management and the extension platform work end to end.
+Image, volume, and network views and OS-keychain credential storage are still
+in progress. The config format may change before `1.0`.
 
 ## Features
 
@@ -53,11 +53,14 @@ progress. The config format may change before `1.0`.
   summary (combined CPU/memory, Docker disk usage, running/stopped counts) and
   an "open at login" toggle. Opt-in: build with `--features tray` (needs GTK 3 +
   libappindicator dev libraries on Linux). Release packages ship it enabled.
+- **Extensions**: `rhai` scripts and sandboxed WASM components running in a
+  separate, supervised host process behind a capability gate, installed from
+  signed registries. Examples include a Kubernetes view (pods, lifecycle
+  controls, and exec via `kubectl`) and Catppuccin themes.
 
 ### Planned
 
 - Image, volume, and network management
-- Extension platform: `rhai` scripts and sandboxed WASM components
 - Credentials stored in the OS keychain instead of an in-memory store
 
 ## Installation
